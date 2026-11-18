@@ -6,7 +6,7 @@ with the WebAPI Starter site template.
 
 | File | Covers |
 |------|--------|
-| `01-01-01-users-login.feature` | Per-role login; the first scenario provisions the testing users. |
+| `01-01-01-users-login.feature` | Every account of `cucumber.js` logs in. |
 | `02-01-01-site-template-installed.feature` | The site template's modules and content type, the installer uninstalled, the site name kept, the page about the API, closed registration. |
 | `03-01-01-jsonapi.feature` | JSON:API at `/api`, served anonymously and read-only. |
 | `03-02-01-api-documentation.feature` | The OpenAPI document needs a permission; Swagger UI renders it. |
