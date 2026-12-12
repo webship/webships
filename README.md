@@ -101,3 +101,7 @@ ddev drush site:install webships \
   installer_site_template_form.add_ons=webapi_starter \
   --account-name=webmaster -y
 ```
+
+## Sponsor
+
+This project is free and open source. If it helps your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps the Webship projects working with every new Drupal release.
