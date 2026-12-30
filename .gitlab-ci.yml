@@ -15,44 +15,32 @@ include:
       - "/includes/include.drupalci.workflows.yml"
 
 variables:
+  # Build and test with Drupal 12 (set in the composer job below) and PHP 8.6.
+  _TARGET_PHP: "8.6"
+  # Drupal 11.5 too, on every pipeline, as a job that must pass.
+  OPT_IN_TEST_PREVIOUS_MINOR: 1
+  _AUTORUN_PREVIOUS_MINOR: "all"
+  CORE_PREVIOUS_MINOR: "~11.5.0"
   # No yarn.lock is committed; Yarn 4 defaults to immutable installs and would
   # refuse to create one. Allow lockfile creation in CI for every job.
   YARN_ENABLE_IMMUTABLE_INSTALLS: "false"
-  # The default build is Drupal 11.4 on PHP 8.5. The core version is set on the
-  # composer job below: the template sets DRUPAL_CORE on the job itself, which
-  # wins over a global value.
-  _TARGET_PHP: "8.5"
   COMPOSER_FLAGS: "--no-strict-lock"
   COMPOSER_MEMORY_LIMIT: "-1"
-  # Drupal 12 and PHP 8.5 are declared, but the site templates depend on
-  # contributed modules with no Drupal 12 release yet. Opt in from the "Run
-  # pipeline" form with OPT_IN_TEST_NEXT_MAJOR=1 (Drupal 12 on PHP 8.5) or
-  # OPT_IN_TEST_MAX_PHP=1 (Drupal 11.4 on PHP 8.5). Those jobs may fail.
 
-# Override the default composer job to use development versions.
 composer:
   variables:
-    DRUPAL_CORE: "11.4.x-dev"
+    # The CI templates give the composer job their stable core (11.5): build Drupal 12.
+    DRUPAL_CORE: "^12"
+    # Modules without a Drupal 12 release yet: the Drupal Lenient Composer plugin lets them in;
+    # webship/patches (require-dev) patches them, as on Webship sites.
+    _LENIENT_ALLOW_LIST: "consumers,field_group,openapi,openapi_jsonapi,openapi_rest,openapi_ui,openapi_ui_swagger,restui,schemata,schemata_json_schema,simple_oauth,smart_trim,webform"
     IGNORE_PROJECT_DRUPAL_CORE_VERSION: 0
 
-# The opt-in variants never block the pipeline.
 .composer-base:
   variables:
     # Drupal core's own Yarn 4.9.1 would read the project .yarnrc.yml (Yarn >= 4.14 keys) too.
     YARN_RC_FILENAME: .yarnrc.core.yml
     YARN_NODE_LINKER: node-modules
-
-composer (next major):
-  allow_failure: true
-
-composer (max PHP version):
-  allow_failure: true
-
-phpstan (next major):
-  allow_failure: true
-
-phpstan (max PHP version):
-  allow_failure: true
 
 cspell:
   stage: validate
