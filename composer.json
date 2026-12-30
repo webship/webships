@@ -30,6 +30,7 @@
   "require": {
     "composer/composer": "^2.8",
     "composer/installers": "~2",
+    "drupal/claro": "^3",
     "drupal/core": "^11.4 || ^12",
     "drupal/core-composer-scaffold": "^11.4 || ^12",
     "drush/drush": "^13 || ^14",
