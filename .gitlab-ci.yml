@@ -159,7 +159,8 @@ stylelint:
         --account-pass="$DRUPAL_ADMIN_PASS"
         --site-name="Webships Test"
         -y
-    - $CI_PROJECT_DIR/$DRUSH_BIN --root=$CI_PROJECT_DIR/$_WEB_ROOT cache:rebuild
+    # Drush 14 hands cache:rebuild to core's vendor/bin/dr, which bin-dir moves to bin/: flush the caches in PHP.
+    - $CI_PROJECT_DIR/$DRUSH_BIN --root=$CI_PROJECT_DIR/$_WEB_ROOT php:eval 'drupal_flush_all_caches();'
     # Test accounts (cucumber.js worldParameters.users): a content editor of
     # the site template and a user without a role. The suite never creates or
     # deletes an account: the site build does.
